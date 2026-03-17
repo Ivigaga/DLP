@@ -1,0 +1,92 @@
+CATEGORIES
+Expression;
+Sentence;
+Type;
+Definition;
+
+NODES
+
+program -> name:string global? methods:string* feature* run;
+
+global -> defTuple* defVariable*;
+
+defTuple:Definition -> tuple:string defField*;
+
+defVariable:Definition -> variable:string Type:Type;
+defField -> field:string Type:Type;
+
+feature:Definition -> name:string parameters:defVariable* returnType:Type locals:defVariable* sentences:Sentence*;
+
+run -> string Expression*;
+
+intType:Type -> ;
+floatType:Type -> ;
+charType:Type -> ;
+arrayType:Type -> int Type;
+tupleType:Type -> tupleName:string;
+voidType:Type -> ;
+errorType:Type -> ;
+
+Print:Sentence -> Expression*;
+Println:Sentence -> Expression*;
+Read:Sentence -> Expression*;
+Assignment:Sentence -> left:Expression right:Expression;
+If:Sentence -> Expression body:Sentence* else_body:Sentence*;
+Until:Sentence -> Assignment* Expression body:Sentence*;
+ProcInvocation:Sentence -> string arguments:Expression*;
+Return:Sentence -> Expression?;
+
+IntConstant:Expression -> string;
+RealConstant:Expression -> string;
+CharConstant:Expression -> string;
+Variable:Expression -> string;
+FunctionCall:Expression -> string arguments:Expression*;
+ArrayAccess:Expression -> name:Expression index:Expression;
+StructAccess:Expression -> name:Expression field:string;
+Negative:Expression -> value:Expression;
+Negation:Expression -> value:Expression;
+Cast:Expression -> castType:Type value:Expression;
+Arithmetic:Expression -> left:Expression operator:string right:Expression;
+Logical:Expression -> left:Expression operator:string right:Expression;
+Relational:Expression -> left:Expression operator:string right:Expression;
+
+//---------------------------------------------
+ATTRIBUTE GRAMMAR Identification
+Variable -> varDefinition:defVariable;
+FunctionCall -> featureDefinition:feature;
+ProcInvocation -> featureDefinition:feature;
+run -> featureDefinition:feature;
+feature -> constructor:boolean;
+tupleType -> tupleDefinition:defTuple;
+defField -> parentTuple:defTuple;
+
+//----------------------------------------------
+ATTRIBUTE GRAMMAR Typechecking
+Expression -> type:Type;
+Expression -> lvalue:boolean;
+Sentence -> [inh] parentFeature:feature;
+feature -> hasReturn:boolean;
+
+//-----------------------------------------------
+ATTRIBUTE GRAMMAR MemoryAllocation
+defVariable -> [inh] address:int;
+defField -> [inh] address:int;
+feature -> paramSize:int;
+feature -> localSize:int;
+feature -> returnSize:int;
+defTuple -> size:int;
+defVariable -> [inh] scope:string;
+
+
+//----------------------------------------------
+CODE SPECIFICATION Mapl
+metadata[program]
+run[program]
+metadata[global]
+metadata[defField]
+value[Expression]
+address[Expression]
+execute[Sentence]
+metadata[Definition]
+run[Definition]
+execute[run]

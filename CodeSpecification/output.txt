@@ -1,0 +1,272 @@
+#source "T002-TABMUL.me"
+#type Persona: {
+edad:int
+meses:12*int
+a:float
+ }
+#type Prueba: {
+campo1:int
+campo2:int
+ }
+#Global b:float
+#Global a:char
+#Global c:2*Persona
+#Global d:int
+push 1
+pushf 2.5
+pushb 97
+call f
+halt
+#func factorial
+#Param i:int
+#ret int
+#Local fac:int
+factorial:
+enter 2
+#line 44
+#line 44
+push BP
+push -2
+add
+push BP
+push 4
+add
+loadi
+storei
+Until_0000:
+push BP
+push 4
+add
+loadi
+push 1
+eqi
+jnz UntilEnd_0000
+#line 46
+push BP
+push 4
+add
+push BP
+push 4
+add
+loadi
+push 1
+subi
+storei
+#line 47
+push BP
+push -2
+add
+push BP
+push -2
+add
+loadi
+push BP
+push 4
+add
+loadi
+muli
+storei
+jmp Until_0000
+UntilEnd_0000:
+#line 49
+push BP
+push -2
+add
+loadi
+ret 2,2,2
+#func f
+#Param a:int
+#Param b:float
+#Param h:char
+#ret void
+#Local c:char
+#Local d:int
+#Local e:2*Persona
+#Local f:float
+f:
+enter 67
+#line 60
+push BP
+push 9
+add
+push BP
+push 4
+add
+loadb
+b2i
+push BP
+push 5
+add
+loadf
+f2i
+addi
+storei
+#line 61
+push BP
+push 9
+add
+loadi
+push 0
+gti
+jz Else_0001
+#line 62
+push BP
+push 9
+add
+push BP
+push 9
+add
+loadi
+push 1
+addi
+storei
+jmp IfEnd_0001
+Else_0001:
+#line 64
+push BP
+push 9
+add
+push BP
+push 9
+add
+loadi
+push 1
+subi
+storei
+IfEnd_0001:
+#line 66
+push BP
+push 4
+add
+loadb
+b2i
+push 72
+eqi
+jz Else_0002
+#line 67
+push BP
+push 9
+add
+push BP
+push 9
+add
+loadi
+push 1
+addi
+storei
+jmp IfEnd_0002
+Else_0002:
+#line 69
+push BP
+push 9
+add
+push BP
+push 9
+add
+loadi
+push 1
+subi
+storei
+IfEnd_0002:
+#line 72
+#line 72
+push BP
+push -3
+add
+push BP
+push 9
+add
+loadi
+storei
+Until_0003:
+push BP
+push -3
+add
+loadi
+push 80
+lti
+jnz UntilEnd_0003
+#line 74
+push BP
+push 9
+add
+push BP
+push 9
+add
+loadi
+push 2
+addi
+storei
+#line 75
+push BP
+push -63
+add
+push 1
+push 30
+mul
+add
+push 0
+add
+push BP
+push 9
+add
+loadi
+storei
+#line 76
+push BP
+push -63
+add
+push 1
+push 30
+mul
+add
+push 2
+add
+push 2
+push 2
+mul
+add
+push 5
+storei
+#line 77
+push BP
+push -3
+add
+push BP
+push -3
+add
+loadi
+push 1
+subi
+storei
+jmp Until_0003
+UntilEnd_0003:
+#line 79
+push BP
+push 9
+add
+loadi
+outi
+#line 80
+pushb 10
+outb
+#line 81
+push BP
+push 9
+add
+push 3
+call factorial
+storei
+#line 82
+push 3
+call factorial
+popi
+#line 83
+push BP
+push 9
+add
+loadi
+outi
+pushb 10
+outb
+ret 0,67,7
